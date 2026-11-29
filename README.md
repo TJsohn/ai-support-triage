@@ -39,11 +39,10 @@ It's a practical demonstration of:
 **Backend**
 - Express.js on Node.js
 - TypeScript for maintainability
-- AI provider integration with Gemini and additional OpenAI support
+- AI provider integration with Gemini 
 
 **AI**
 - Google Gemini API (tested: default provider)
-- OpenAI API (additional provider integration)
 - Structured JSON responses for reliable parsing
 
 ## Development Approach
@@ -141,22 +140,11 @@ PORT=3001
 AI_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
-
-# Optional: OpenAI setup
-# OPENAI_API_KEY=sk-...
-# OPENAI_MODEL=gpt-4o-mini
-```
-
-### Switch providers without code changes
-
-```bash
-# Switch to OpenAI if needed
-AI_PROVIDER=openai
 ```
 
 ## Key Features 
 
-- Plug-and-play AI providers — Support multiple LLM backends
+- Plug-and-play AI provider
 - Type-safe end-to-end — TypeScript on both frontend and backend
 - Structured outputs — Deterministic JSON responses for integration
 - Fallback behavior — Graceful degradation if AI service is unavailable
