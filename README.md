@@ -5,7 +5,7 @@
 
 > 🚀 **Live Demo:** [https://ai-support-triage-one.vercel.app/](https://ai-support-triage-one.vercel.app/)
 
-An intelligent support ticket classifier that uses AI to automatically categorize issues and generate draft responses. Built with React, Express, and AI APIs to demonstrate rapid full-stack development.
+An intelligent support ticket classifier that uses AI to automatically categorize issues and generate draft responses. Built with React, Express, and the Google Gemini API to demonstrate rapid full-stack development.
 
 ![Customer Support AI Dashboard](./frontend/public/dashboard-demo.png)
 
@@ -144,9 +144,9 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 
 ## Key Features 
 
-- Plug-and-play AI provider
+- Google Gemini AI integration
 - Type-safe end-to-end — TypeScript on both frontend and backend
-- Structured outputs — Deterministic JSON responses for integration
+- Structured outputs — Structured JSON responses for frontend parsing
 - Fallback behavior — Graceful degradation if AI service is unavailable
 - Fast dev iteration — Hot reload on both frontend and backend
 
@@ -164,14 +164,13 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 
 - Model selection: `gemini-3.5-flash-lite` is used as the default model for lightweight AI-powered ticket classification and response generation.
 - API usage and response times depend on the provider, model availability, and applicable usage limits.
-- The backend supports switching between Gemini and OpenAI through environment configuration.
 - The Render free instance may spin down after inactivity, which can increase the initial response time.
 
 ## What This Demonstrates
 
 ### For a Support Engineer / AI Engineer role
 
-- Hands-on AI API integration and provider abstraction
+- Hands-on AI API integration and Gemini API integration
 - Full-stack thinking (frontend, backend, AI layer)
 - Pragmatic architecture decisions
 - Real-time workflow automation
