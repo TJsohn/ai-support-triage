@@ -50,7 +50,7 @@ function App() {
       setResult(response)
     } catch (submissionError) {
       setError(
-        submissionError instanceof Error ? submissionError.message : '문의 분석에 실패했습니다.',
+        submissionError instanceof Error ? submissionError.message : 'Unable to analyze the message. Please try again.',
       )
     } finally {
       setLoading(false)
