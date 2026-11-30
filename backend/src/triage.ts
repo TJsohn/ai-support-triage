@@ -1,7 +1,6 @@
 import type { TicketInput, TriageResult } from './types.js'
 
-const DEFAULT_OPENAI_MODEL = 'gpt-4o-mini'
-const DEFAULT_GEMINI_MODEL = 'gemini-2.0-flash-lite'
+const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite'
 
 function normalizeText(value: string): string {
   return value.trim().replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim()
@@ -88,61 +87,6 @@ function buildPrompt(input: TicketInput): string {
   ].join('\n')
 }
 
-async function callOpenAI(input: TicketInput): Promise<TriageResult> {
-  const apiKey = process.env.OPENAI_API_KEY
-  if (!apiKey) {
-    console.warn('OpenAI API key missing, routing to immediate fallback.')
-    return fallbackTriage(input)
-  }
-
-  try {
-    const model = process.env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-        model,
-        temperature: 0.2,
-        response_format: { type: 'json_object' },
-        messages: [
-            { role: 'system', content: 'You produce precise support triage JSON.' },
-            { role: 'user', content: buildPrompt(input) },
-        ],
-    }),
-  })
-
-  if (!response.ok) {
-    throw new Error(`OpenAI API responded with status ${response.status}`)
-  }
-
-  const payload = (await response.json()) as {
-    choices?: Array<{ message?: { content?: string } }>
-  }
-  const content = payload.choices?.[0]?.message?.content ?? ''
-  const parsed = extractJson<{
-    category: string
-    severity: TriageResult['severity']
-    summary: string
-    draftEmail: string
-  }>(content)
-
-  if (!parsed) {
-    throw new Error('OpenAI returned non-parseable raw text or structural anomaly')
-  }
-
-  return {
-    ...parsed,
-    provider: 'openai',
-  }
-} catch (error) {
-    console.error('Detailed Error inside callOpenAI step:', error)
-    throw error
-    }
-}
-
 async function callGemini(input: TicketInput): Promise<TriageResult> {
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
@@ -211,16 +155,10 @@ async function callGemini(input: TicketInput): Promise<TriageResult> {
 }
 
 export async function triageTicket(input: TicketInput): Promise<TriageResult> {
-  const provider = (process.env.AI_PROVIDER || 'openai').toLowerCase()
-
   try {
-    if (provider === 'gemini') {
-      return await callGemini(input)
-    }
-
-    return await callOpenAI(input)
+    return await callGemini(input)
   } catch (error) {
-    console.error('AI triage failed, using fallback response.', error)
+    console.error('Gemini triage failed, using fallback response.', error)
     return fallbackTriage(input)
   }
 }

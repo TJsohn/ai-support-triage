@@ -1,4 +1,4 @@
-export type AIProvider = 'openai' | 'gemini'
+export type AIProvider = 'gemini'
 
 export interface TicketInput {
   customerName?: string

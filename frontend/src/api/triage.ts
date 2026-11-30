@@ -3,7 +3,7 @@ export interface TriageResponse {
   severity: 'low' | 'medium' | 'high' | 'critical'
   summary: string
   draftEmail: string
-  provider: 'openai' | 'gemini' | 'fallback'
+  provider: 'gemini' | 'fallback'
   receivedAt?: string
 }
 
