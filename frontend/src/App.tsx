@@ -64,7 +64,7 @@ function App() {
           <p className="eyebrow">Customer Support AI</p>
           <h1>Ticket triage + draft reply in one dashboard</h1>
           <p className="lead">
-            When a customer inquiry is received, the backend calls OpenAI or Gemini to classify category and serverity, then generates an email draft reply.
+            When a support agent submits a message, the backend uses the Google Gemini API to suggest a category, severity level, and summary, then generates a draft reply for the agent to review.
           </p>
 
           <div className="hero-stats">
