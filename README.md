@@ -5,16 +5,16 @@
 
 > 🚀 **Live Demo:** [https://ai-support-triage-one.vercel.app/](https://ai-support-triage-one.vercel.app/)
 
-An intelligent support ticket classifier that uses AI to automatically categorize issues and generate draft responses. Built with React, Express, and the Google Gemini API to demonstrate rapid full-stack development.
+An AI-assisted support ticket triage tool that helps agents review incoming messages by suggesting categories, severity levels, summaries, and draft replies. Built with React, Express, and the Google Gemini API.
 
 ![Customer Support AI Dashboard](./frontend/public/dashboard-demo.png)
 
 ## Why This Project
 
-Support teams spend significant time manually triaging incoming tickets. This project helps support agents triage incoming messages by suggesting a category, severity, summary, and draft reply.
+Support teams spend significant time manually triaging incoming tickets. This project explores how AI can structure incoming messages and prepare reply drafts for agent review.
 
 It's a practical demonstration of:
-- AI integration in production workflows
+- AI integration in a support triage workflow
 - Real-time classification and content generation
 - Full-stack rapid development using AI-assisted coding
 
@@ -26,8 +26,8 @@ It's a practical demonstration of:
    - Category (e.g., "Account Access", "Billing", "Technical Issue")
    - Severity (low, medium, high, critical)
    - Summary (one-line description)
-   - Draft Reply for agent review (ready-to-send email template)
-4. **Instant Feedback** — Results appear in the dashboard
+   - Draft reply for agent review
+4. **Results Display** — Results appear in the dashboard for review.
 
 ## Tech Stack
 
@@ -39,10 +39,10 @@ It's a practical demonstration of:
 **Backend**
 - Express.js on Node.js
 - TypeScript for maintainability
-- AI provider integration with Gemini 
+- Google Gemini API integration
 
 **AI**
-- Google Gemini API (tested: default provider)
+- Google Gemini API (tested)
 - Structured JSON responses for reliable parsing
 
 ## Development Approach
@@ -109,13 +109,12 @@ npm run dev
 
 ### Input
 
-```bash
-Customer: "I can't log in to my account and I need access right now."
-```
+**Customer message:** 
+"I can't log in to my account and I need access right now."
 
 ### AI Output
 
-```bash
+```json
 {
   "category": "Account Access",
   "severity": "high",
@@ -130,6 +129,12 @@ Customer: "I can't log in to my account and I need access right now."
 - Category badge: Account Access
 - Severity indicator: HIGH (red)
 - Suggested reply visible for agent review and editing
+
+## Limitations and Safe Use
+
+- AI-generated categories, severity levels, summaries, and replies may be inaccurate or incomplete. Review the results and edit the draft reply before using it.
+- If a Gemini request fails, the backend returns a fallback result with `"provider": "fallback"`. Verify fallback results manually; they are not Gemini-generated.
+- Submitted messages are sent to the Google Gemini API for processing. Use sample data in the demo. Do not enter real customer, personal, confidential, or sensitive information unless permitted by the relevant policies.
 
 ## Configuration
 
@@ -147,7 +152,7 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 - Google Gemini AI integration
 - Type-safe end-to-end — TypeScript on both frontend and backend
 - Structured outputs — Structured JSON responses for frontend parsing
-- Fallback handling - Returns a fallback triage result with provider: "fallback" when a Gemini request fails
+- Fallback handling — Returns a labeled fallback triage result (`provider: "fallback"`) if a Gemini request fails
 - Fast dev iteration — Hot reload on both frontend and backend
 
 ## Roadmap
