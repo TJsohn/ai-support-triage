@@ -11,7 +11,7 @@ An intelligent support ticket classifier that uses AI to automatically categoriz
 
 ## Why This Project
 
-Support teams spend significant time manually triaging incoming tickets. This project automates that workflow by leveraging AI to classify issues by category and severity, while generating contextualized draft replies.
+Support teams spend significant time manually triaging incoming tickets. This project helps support agents triage incoming messages by suggesting a category, severity, summary, and draft reply.
 
 It's a practical demonstration of:
 - AI integration in production workflows
@@ -26,8 +26,8 @@ It's a practical demonstration of:
    - Category (e.g., "Account Access", "Billing", "Technical Issue")
    - Severity (low, medium, high, critical)
    - Summary (one-line description)
-   - Draft Reply (ready-to-send email template)
-4. **Instant Feedback** — Results appear in the dashboard for review and action
+   - Draft Reply for agent review (ready-to-send email template)
+4. **Instant Feedback** — Results appear in the dashboard
 
 ## Tech Stack
 
@@ -80,7 +80,7 @@ customer-support-ai/
 
 ### Prerequisites
 - Node.js 18+
-- Gemini API key (Free key from Google AI Studio)
+- Gemini API key (from Google AI Studio)
 
 ### Backend
 
@@ -147,7 +147,7 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 - Google Gemini AI integration
 - Type-safe end-to-end — TypeScript on both frontend and backend
 - Structured outputs — Structured JSON responses for frontend parsing
-- Fallback behavior — Graceful degradation if AI service is unavailable
+- Fallback handling - Returns a fallback triage result with provider: "fallback" when a Gemini request fails
 - Fast dev iteration — Hot reload on both frontend and backend
 
 ## Roadmap
@@ -163,14 +163,14 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 ## Performance & Cost Notes
 
 - Model selection: `gemini-3.5-flash-lite` is used as the default model for lightweight AI-powered ticket classification and response generation.
-- API usage and response times depend on the provider, model availability, and applicable usage limits.
+- Gemini API usage and response times depend on network conditions and applicable usage limits.
 - The Render free instance may spin down after inactivity, which can increase the initial response time.
 
 ## What This Demonstrates
 
 ### For a Support Engineer / AI Engineer role
 
-- Hands-on AI API integration and Gemini API integration
+- Hands-on Gemini API integration
 - Full-stack thinking (frontend, backend, AI layer)
 - Pragmatic architecture decisions
 - Real-time workflow automation
