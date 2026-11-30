@@ -16,7 +16,6 @@ Support teams spend significant time manually triaging incoming tickets. This pr
 It's a practical demonstration of:
 - AI integration in a support triage workflow
 - Real-time classification and content generation
-- Full-stack rapid development using AI-assisted coding
 
 ## How It Works
 
@@ -47,14 +46,7 @@ It's a practical demonstration of:
 
 ## Development Approach
 
-This project was built using **AI-assisted rapid development** with GitHub Copilot, emphasizing quick iteration and pragmatic architecture over premature optimization. The workflow:
-
-1. Define the user flow and API contract
-2. Use Copilot for boilerplate and implementation hints
-3. Validate with end-to-end testing
-4. Refine based on actual execution
-
-This mirrors real-world startup and scaleup development where speed and AI leverage are competitive advantages.
+I used GitHub Copilot to explore implementation options and support development. I reviewed and refined the generated suggestions based on the application’s behavior.
 
 ## Project Structure
 
@@ -105,30 +97,12 @@ npm run dev
 # UI runs on http://localhost:5173
 ```
 
-## Example Workflow
+## Use the dashboard
 
-### Input
-
-**Customer message:** 
-"I can't log in to my account and I need access right now."
-
-### AI Output
-
-```json
-{
-  "category": "Account Access",
-  "severity": "high",
-  "summary": "Customer unable to authenticate; urgent access required.",
-  "draftEmail": "Hello,\n\nThank you for reaching out. We understand how frustrating login issues can be. Our team is looking into this immediately.\n\nIn the meantime, try resetting your password...",
-  "provider": "gemini"
-}
-```
-
-### Dashboard Display
-
-- Category badge: Account Access
-- Severity indicator: HIGH (red)
-- Suggested reply visible for agent review and editing
+1. Open the dashboard using the live demo or your local frontend.
+2. Enter a sample customer message, or select one of the examples.
+3. Select **Run triage**.
+4. Review the suggested category, severity, summary, and draft reply. Edit the reply before using it.
 
 ## Limitations and Safe Use
 
